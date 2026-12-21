@@ -1,13 +1,30 @@
-# Ignore data and model artifacts
+
+# Ignore datasets and experiment logs
 data/
-artifacts/
 mlruns/
-models/
 reports/
+
+# Ignore virtual environment and Python cache
 venv/
 __pycache__/
+
+# Ignore generated files by default
 *.pkl
 *.csv
 *.xlsx
 *.parquet
 *.zip
+
+# Keep the required feature columns
+artifacts/*
+!artifacts/
+!artifacts/train_columns.pkl
+
+# Keep the trained prediction models
+models/*
+!models/
+!models/classification/
+!models/classification/best_model.pkl
+!models/regression/
+!models/regression/best_model.pkl
+!models/feature_names.csv

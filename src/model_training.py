@@ -20,6 +20,15 @@ import joblib
 import warnings
 warnings.filterwarnings('ignore')
 
+import os
+
+os.makedirs("models/classification", exist_ok=True)
+os.makedirs("models/regression", exist_ok=True)
+os.makedirs("reports", exist_ok=True)
+os.makedirs("artifacts", exist_ok=True)
+
+
+
 class MLModelTrainer:
     """
     Complete ML training pipeline with MLflow experiment tracking

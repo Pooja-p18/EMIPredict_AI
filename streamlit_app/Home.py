@@ -5,7 +5,7 @@ Intelligent Financial Risk Assessment Platform
 
 import streamlit as st
 import pandas as pd
-import numpy as nppo0o0p
+import numpy as np
 import joblib
 import plotly.express as px
 import plotly.graph_objects as go

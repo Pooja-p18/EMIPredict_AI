@@ -20,12 +20,37 @@ st.markdown("### Enter customer details for instant EMI assessment")
 # Helper functions
 @st.cache_resource
 def load_models():
-    """Load trained models"""
+    """Load trained classification and regression models."""
     try:
-        classification_model = joblib.load('models/classification/best_model.pkl')
-        regression_model = joblib.load('models/regression/best_model.pkl')
+        project_root = os.path.abspath(
+            os.path.join(os.path.dirname(__file__), "..")
+        )
+
+        classification_path = os.path.join(
+            project_root, "models", "classification", "best_model.pkl"
+        )
+
+        regression_path = os.path.join(
+            project_root, "models", "regression", "best_model.pkl"
+        )
+
+        if not os.path.exists(classification_path):
+            raise FileNotFoundError(
+                f"Classification model missing: {classification_path}"
+            )
+
+        if not os.path.exists(regression_path):
+            raise FileNotFoundError(
+                f"Regression model missing: {regression_path}"
+            )
+
+        classification_model = joblib.load(classification_path)
+        regression_model = joblib.load(regression_path)
+
         return classification_model, regression_model
-    except:
+
+    except Exception as e:
+        st.error(f"Model loading failed: {type(e).__name__}: {e}")
         return None, None
 
 def calculate_derived_features(data):
