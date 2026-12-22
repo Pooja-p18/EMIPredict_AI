@@ -23,9 +23,8 @@ def load_models():
     """Load trained classification and regression models."""
     try:
         project_root = os.path.abspath(
-            os.path.join(os.path.dirname(__file__), "..")
+             os.path.join(os.path.dirname(__file__), "..", "..")
         )
-
         classification_path = os.path.join(
             project_root, "models", "classification", "best_model.pkl"
         )
@@ -305,11 +304,16 @@ if st.button("🔮 Predict EMI Eligibility", type="primary", use_container_width
     # Align with training feature columns before prediction
     try:
         # Load the exact feature names used during training
-        train_columns = joblib.load("artifacts/train_columns.pkl")
-        
+        train_columns_path = os.path.join(
+            os.path.dirname(__file__), "..", "..",
+            "artifacts", "train_columns.pkl"
+        )
+
+        train_columns = joblib.load(os.path.abspath(train_columns_path))
+
         # Reindex to ensure same structure (missing columns = 0)
         X_input = X_input.reindex(columns=train_columns, fill_value=0)
-        
+
     except FileNotFoundError:
         st.warning("⚠️ 'train_columns.pkl' not found. Please ensure it's saved during training.")
     
