@@ -14,11 +14,19 @@ st.title("📊 Data Analysis & Insights")
 st.markdown("### Explore patterns and trends in EMI applications")
 
 # Load data
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DATA_PATH = PROJECT_ROOT / "data" / "analysis" / "analysis_data.csv"
+
 @st.cache_data
 def load_data():
     try:
-        return pd.read_csv('data/processed/train.csv')
-    except:
+        return pd.read_csv(DATA_PATH)
+    except FileNotFoundError:
+        return None
+    except Exception as e:
+        st.error(f"Error loading analysis data: {e}")
         return None
 
 df = load_data()
