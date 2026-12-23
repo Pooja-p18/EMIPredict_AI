@@ -3,3 +3,6 @@
 *.xlsx filter=lfs diff=lfs merge=lfs -text
 *.parquet filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
+# Keep small model comparison reports in regular Git
+reports/classification_comparison.csv -filter diff merge text
+reports/regression_comparison.csv -filter diff merge text
