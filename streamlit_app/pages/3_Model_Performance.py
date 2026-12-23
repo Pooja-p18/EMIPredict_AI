@@ -7,6 +7,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
+from pathlib import Path
 
 st.set_page_config(page_title="Model Performance", page_icon="📈", layout="wide")
 
@@ -14,19 +15,24 @@ st.title("📈 Model Performance Dashboard")
 st.markdown("### Compare ML models and track experiments")
 
 # Load comparison results
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 @st.cache_data
 def load_results():
+    class_path = PROJECT_ROOT / "reports" / "classification_comparison.csv"
+    reg_path = PROJECT_ROOT / "reports" / "regression_comparison.csv"
+
     try:
-        class_results = pd.read_csv('reports/classification_comparison.csv')
-        reg_results = pd.read_csv('reports/regression_comparison.csv')
+        class_results = pd.read_csv(class_path)
+        reg_results = pd.read_csv(reg_path)
         return class_results, reg_results
-    except:
+    except FileNotFoundError:
         return None, None
 
 class_results, reg_results = load_results()
 
 if class_results is None or reg_results is None:
-    st.error("⚠️ Model results not found! Please train models first: `python src/model_training.py`")
+    st.error("Model results not found! Please check the reports folder.")
     st.stop()
 
 # Tabs for different views

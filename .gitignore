@@ -33,3 +33,10 @@ models/*
 !data/
 !data/analysis/
 !data/analysis/analysis_data.csv
+
+
+# Allow model performance comparison results for cloud deployment
+!reports/
+reports/*
+!reports/classification_comparison.csv
+!reports/regression_comparison.csv
